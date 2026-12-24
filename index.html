@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Agent money map</title>
+<meta name="claude:search" content="An interactive transit-style map that shows what happens when an AI tool asks to do something with a business account. Pick a request, change the permissions, and see whether it answers, acts, waits for a person or stops. Below it is a short product marketing plan. White page with teal, amber and red lines.">
+<meta name="description" content="See what an AI can and can't do with your business money. An unofficial sample by Tonii Cruz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1620);--ink:light-dark(#13202e,#eef3f7);--soft:light-dark(#53616e,#a9b7c4);--rule:light-dark(#d5dce2,#2d3b49);--pale:light-dark(#dfe5ea,#2a3846);--teal:light-dark(#00776f,#3cc4b8);--amber:light-dark(#f0a400,#ffc13d);--red:light-dark(#c9252d,#ff6f70);--field:#ffc93c;--on:#13202e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;font-weight:800;margin:0;text-wrap:balance}h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(25px,3vw,34px)}h3{font-size:19px}
+p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+button,input{font:inherit}:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:var(--field);color:var(--on)}.top p{margin-top:12px;font-size:19px}.top small{display:block;margin-top:14px;font-size:14px}
+.tool{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:28px 44px;align-items:start}
+.asks{display:grid;gap:8px;margin-top:12px}
+.asks button{min-height:46px;text-align:left;padding:9px 14px;border:2px solid var(--rule);border-radius:23px;background:transparent;color:var(--ink);line-height:1.3;cursor:pointer}
+.asks button:hover{border-color:var(--ink)}.asks button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+fieldset{border:0;padding:0;margin:22px 0 0}legend{font-weight:800;font-size:19px;padding:0}
+label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}input[type=checkbox]{width:22px;height:22px;accent-color:var(--teal);flex:none}
+.trick{margin-top:10px;border-top:2px solid var(--rule);padding-top:10px;font-weight:600}
+#map{display:block;width:100%;height:auto}#map text{fill:var(--ink);font:600 16px Overpass,"Segoe UI",sans-serif}#map .off{fill:var(--soft);font-weight:400}
+.out{border-top:6px solid var(--ink);padding-top:14px;margin-top:8px;min-height:128px}.out p{margin-top:6px;font-size:18px}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}.map{order:-1}.out{min-height:150px}}
+</style>
+<header class="band top"><div class="in">
+<h1>What can an AI do with your money?</h1>
+<p>Mercury lets AI tools like Claude and ChatGPT work with your account. Pick something to ask and follow the line to see where it stops.</p>
+<small>Unofficial sample by Tonii Cruz for a job application. Not made or approved by Mercury. Built from Mercury's public docs, read December 23, 2026.</small>
+</div></header>
+<main>
+<section class="band"><div class="in tool">
+<div>
+<h3 id="askh">Ask your AI to</h3>
+<div class="asks" id="asks" role="group" aria-labelledby="askh"></div>
+<fieldset><legend>What you've allowed</legend>
+<label><input type="checkbox" checked disabled> Look at the account</label>
+<label><input type="checkbox" id="edit" checked> Change labels and notes</label>
+<label><input type="checkbox" id="pay" checked> Prepare payments and transfers</label>
+<label class="trick"><input type="checkbox" id="trick"> What if a fake invoice fools the AI?</label></fieldset>
+</div>
+<div class="map"><svg id="map" role="img" aria-labelledby="t"></svg>
+<div class="out" aria-live="polite"><h2 id="t"></h2><p id="b"></p></div></div>
+</div></section>
+
+<style>
+.dark{background:var(--on);color:#fff}.dark a{color:var(--field)}
+.when{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 44px;margin-top:26px}.when b{display:block;font-size:clamp(26px,3vw,34px);line-height:1.1;font-weight:800;color:var(--field);margin-bottom:6px}
+.big{font-size:clamp(28px,4vw,44px);line-height:1.12;font-weight:800;max-width:20ch;margin:18px 0 14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px}
+.qa{margin-top:18px}.qa div{border-top:2px solid var(--rule);padding:16px 0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:6px 36px}
+.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.steps li{border-top:8px solid var(--teal);padding:14px 18px 0 0;position:relative}.steps li::before{content:"";position:absolute;top:-16px;left:0;width:24px;height:24px;border-radius:50%;box-sizing:border-box;border:6px solid var(--ink);background:var(--bg)}.steps li:last-child{border-color:var(--amber)}
+ul.plain{margin:12px 0 0;padding-left:20px}ul.plain li{margin:7px 0}
+@media(max-width:760px){.when,.two,.qa div{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr);gap:26px}.steps li{border-top:0;border-left:8px solid var(--teal);padding:0 0 4px 24px}.steps li:last-child{border-color:var(--amber)}.steps li::before{top:0;left:-16px}}
+</style>
+<section class="band dark"><div class="in">
+<h2>Why this matters right now</h2>
+<div class="when">
+<p><b>October 13</b>JPMorgan Chase's CEO said <a href="https://www.cnbc.com/2026/10/13/jpmorgan-ai-agents-account-access.html">outside AI agents won't be allowed</a> to act in customer accounts.</p>
+<p><b>October 15</b>Mercury <a href="https://x.com/mercury/status/2110744782515716239">went the other way</a>. Your AI can prepare a payment, and a person approves it.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>The message I'd test first</h2>
+<p class="big">Your AI can prepare the payment. Only you can send it.</p>
+<p>Most launches lead with what a product can do. With money, I think people first want to know what it can't do without them. Once that's clear, saving time is an easy yes.</p>
+<div class="two" style="margin-top:34px">
+<div><h3>Who I'd talk to first</h3><ul class="plain"><li>Founders who already use Claude or ChatGPT for work</li><li>They still pay the bills themselves</li><li>They don't have a finance person yet</li></ul></div>
+<div><h3>What I'd be careful with</h3><ul class="plain"><li>"You're in control" is true for sending money. It's less true for data.</li><li>An AI that can look can see vendor bank details, and labels change with no approval.</li><li>I'd say that plainly. It's better to hear it from Mercury than to find out later.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+<h2>Answers for the sales team</h2>
+<div class="qa">
+<div><h3>"What if the AI gets tricked into paying someone?"</h3><p>It can prepare a bad request, but it can't send it. A person has to approve it in Mercury, and that's where to check the name, bank details and amount.</p></div>
+<div><h3>"Do I have to give it my password?"</h3><p>No. You sign in with Mercury directly and choose what the AI is allowed to do. You can disconnect it later.</p></div>
+<div><h3>"We need two people to sign off on payments."</h3><p>Your company's approval rules still apply. A request from an AI goes through the same rules as any other.</p></div>
+<div><h3>"Can I start small?"</h3><p>Yes. Start with looking only. Add labels next, then payments when you're comfortable. Each one is a separate choice.</p></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+<h2>How I'd know it worked</h2>
+<ol class="steps">
+<li><h3>Connected</h3><p>An AI tool is linked to the account</p></li>
+<li><h3>Asked</h3><p>The first real question gets an answer</p></li>
+<li><h3>Prepared</h3><p>The first payment request is made</p></li>
+<li><h3>Approved</h3><p>A person says yes, then does it again next month</p></li>
+</ol>
+<div class="two" style="margin-top:40px">
+<div><h3>The first test</h3><p style="margin-top:8px">Half of new visitors see "Only you can send it." The other half see a message about saving time. The winner is the one with more people reaching Approved, not more clicks. If saving time wins, I was wrong about what people care about.</p></div>
+<div><h3>What I don't know yet</h3><ul class="plain"><li>Where people really stop today. I'd ask for that data on day one.</li><li>Whether founders or their bookkeepers would use this more.</li><li>What customers say in their own words. I'd call five before writing anything final.</li></ul></div>
+</div>
+</div></section>
+</main>
+<footer class="band" style="border-top:2px solid var(--rule)"><div class="in"><p style="font-size:15px">Made by <a href="https://www.linkedin.com/in/toniicruz">Tonii Cruz</a> with Claude Code. The requests and amounts are made up. Product facts come from Mercury's <a href="https://docs.mercury.com/docs/connecting-mercury-mcp">connection guide</a>, <a href="https://docs.mercury.com/docs/security-best-practices">security guide</a> and <a href="https://mercury.com/mcp">product page</a>. Mercury is a fintech company, not an FDIC-insured bank.</p></div></footer>
+
+<script src="rules.js"></script>
+<script>
+{
+const $ = (i) => document.getElementById(i), svg = $("map");
+let current = "pay", last = 0;
+const C = { answer: "var(--teal)", now: "var(--teal)", approve: "var(--amber)", stop: "var(--red)" };
+// Two drawings of the same map: wide and phone.
+const WIDE = { w: 800, h: 400, st: { ask:[40,205], check:[210,205], answer:[430,50], now:[430,130], wait:[430,240], you:[580,240], done:[730,240], stop:[430,360] },
+  path: { answer:"M40 205H210L275 140L365 50H430", now:"M40 205H210L285 130H430", approve:"M40 205H210L245 240H730", stop:"M40 205H210L275 270L365 360H430" } };
+const TALL = { w: 360, h: 520, st: { ask:[30,26], check:[30,96], answer:[100,166], now:[100,232], wait:[100,298], you:[100,364], done:[100,430], stop:[100,496] },
+  path: { answer:"M30 26V96V126L70 166H100", now:"M30 26V96V192L70 232H100", approve:"M30 26V96V258L70 298H100V430", stop:"M30 26V96V456L70 496H100" } };
+const LABEL = { ask:["You ask","your AI"], check:["Mercury checks","what you allowed"], answer:["You get an answer"], now:["Changed right away"], wait:["Request","waits"], you:["You approve","in Mercury"], stop:["Stopped"] };
+
+function draw() {
+  const r = REQUESTS.find((x) => x.id === current), allow = { edit: $("edit").checked, pay: $("pay").checked };
+  const res = explain(r, allow, $("trick").checked), G = svg.clientWidth < 520 ? TALL : WIDE, tall = G === TALL, on = ROUTES[res.route];
+  const label = (k) => k === "done" ? (r.end || "Money moves").replace("Vendor is", "Vendor is|").replace("Money ", "Money |").split("|").map((s) => s.trim()) : LABEL[k];
+  svg.setAttribute("viewBox", `0 0 ${G.w} ${G.h}`);
+  const lines = Object.entries(G.path).map(([k, d]) => `<path d="${d}" fill="none" stroke="var(--pale)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>`).join("");
+  const live = `<path id="live" d="${G.path[res.route]}" fill="none" stroke="${C[res.route]}" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const dots = Object.entries(G.st).map(([k, [x, y]]) => {
+    const a = on.includes(k), t = label(k), side = tall || ["answer", "now", "stop"].includes(k);
+    const text = side ? `<text class="${a ? "" : "off"}" x="${x + 24}" y="${y + 6}">${tall ? t.join(" ") : t.join(" ")}</text>`
+      : t.map((s, i) => `<text class="${a ? "" : "off"}" text-anchor="${k === "ask" ? "start" : "middle"}" x="${k === "ask" ? x - 14 : k === "check" ? x - 52 : x}" y="${k === "check" ? y - 46 + i * 20 : y + 36 + i * 20}">${s}</text>`).join("");
+    return `<circle cx="${x}" cy="${y}" r="${a ? 13 : 9}" fill="var(--bg)" stroke="${a ? "var(--ink)" : "var(--soft)"}" stroke-width="${a ? 6 : 4}"/>${text}`;
+  }).join("");
+  svg.innerHTML = lines + live + dots + `<circle id="car" r="7" fill="var(--ink)"/>`;
+  $("t").textContent = res.title; $("b").textContent = res.body;
+  document.querySelectorAll("#asks button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.id === current));
+  ride(++last, res.route === "approve");
+}
+// The dot travels the line and waits at the request station when a person is needed.
+function ride(run, waits) {
+  const p = $("live"), car = $("car"), len = p.getTotalLength(), G = svg.clientWidth < 520 ? TALL : WIDE;
+  let end = len;
+  if (waits) { const [x, y] = G.st.wait; let best = 1e9; for (let i = 0; i <= 200; i++) { const q = p.getPointAtLength(len * i / 200), d = Math.hypot(q.x - x, q.y - y); if (d < best) { best = d; end = len * i / 200; } } }
+  const put = (l) => { const q = p.getPointAtLength(l); car.setAttribute("cx", q.x); car.setAttribute("cy", q.y); };
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return put(end);
+  let t0; put(0);
+  requestAnimationFrame(function step(t) { if (run !== last) return; t0 ??= t; const k = Math.min(1, (t - t0) / 900); put(end * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); });
+}
+$("asks").innerHTML = REQUESTS.map((r) => `<button type="button" data-id="${r.id}">${r.say}</button>`).join("");
+$("asks").onclick = (e) => { const b = e.target.closest("button"); if (b) { current = b.dataset.id; draw(); } };
+["edit", "pay", "trick"].forEach((i) => $(i).onchange = draw);
+let wide; const sizer = new ResizeObserver(() => { const w = svg.clientWidth >= 520; if (w !== wide) { wide = w; draw(); } }); sizer.observe(svg);
+wide = svg.clientWidth >= 520; draw();
+}
+</script>
+</body></html>
