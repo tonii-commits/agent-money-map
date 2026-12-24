@@ -1,155 +1,179 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agent money map</title>
-<meta name="claude:search" content="An interactive transit-style map that shows what happens when an AI tool asks to do something with a business account. Pick a request, change the permissions, and see whether it answers, acts, waits for a person or stops. Below it is a short product marketing plan. White page with teal, amber and red lines.">
+<meta name="claude:search" content="An interactive 3D ball machine, like a marble run, that shows what an AI tool can and can't do with a business account. Pick a request and a ball rolls to an answer, a quick change, a stop, or a gate that only opens when a person presses the button. Below it is a short product marketing plan. Bright blue with white tracks and a yellow button.">
 <meta name="description" content="See what an AI can and can't do with your business money. An unofficial sample by Tonii Cruz.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1620);--ink:light-dark(#13202e,#eef3f7);--soft:light-dark(#53616e,#a9b7c4);--rule:light-dark(#d5dce2,#2d3b49);--pale:light-dark(#dfe5ea,#2a3846);--teal:light-dark(#00776f,#3cc4b8);--amber:light-dark(#f0a400,#ffc13d);--red:light-dark(#c9252d,#ff6f70);--field:#ffc93c;--on:#13202e}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1430);--ink:light-dark(#0c1130,#fff);--soft:light-dark(#555b78,#b9c0e0);--rule:light-dark(#d9dcea,#343c66);--blue:#3a5cff;--navy:#141b3d;--yel:#ffcc26;--coral:#ff5a3a;--tint:light-dark(#ffd8cf,#5c2517)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.1;font-weight:800;margin:0;text-wrap:balance}h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(25px,3vw,34px)}h3{font-size:19px}
-p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}
-.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
-button,input{font:inherit}:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Instrument Sans","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,figure,fieldset{margin:0;padding:0;border:0}ol,ul{list-style:none}
+h1,h2,h3{text-wrap:balance;font-weight:650;letter-spacing:-.025em}
+h1{font-size:clamp(36px,4.1vw,56px);line-height:1.02}h2{font-size:clamp(32px,4.4vw,56px);line-height:1.04}h3{font-size:22px;line-height:1.2;letter-spacing:-.015em}
+a{color:inherit;text-underline-offset:3px}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.band{padding:clamp(60px,8.5vw,120px) max(5vw,18px)}.in{max-width:1220px;margin:auto}.lead{font-size:19px;max-width:54ch;margin-top:18px}
+/* Hero */
+.hero{background:var(--blue);color:#fff;padding:clamp(28px,4.4vh,48px) max(3.6vw,18px) clamp(26px,4vh,44px)}
+.play{max-width:1340px;margin:auto;display:grid;grid-template-columns:minmax(0,38fr) minmax(0,72fr);grid-template-areas:"head box" "asks box" "allow box" "allow out";grid-template-rows:auto auto 1fr auto;column-gap:clamp(24px,3.4vw,56px)}
+.head{grid-area:head}.head p{font-size:18px;margin-top:14px}
+.asks{grid-area:asks;margin-top:22px}
+.asks button{display:block;width:100%;text-align:left;border:0;border-top:1.5px solid #ffffff4d;background:none;min-height:47px;padding:9px 0;font-weight:500;line-height:1.3;transition:padding .2s}
+.asks button:last-child{border-bottom:1.5px solid #ffffff4d}.asks button:hover{padding-left:8px}
+.asks button[aria-pressed=true]{padding-left:28px;font-weight:650;background:radial-gradient(circle at 10px 50%,var(--yel) 7px,#0000 7.6px)}
+.allow{grid-area:allow;margin-top:22px}legend{font-weight:650;margin-bottom:4px;padding:0}
+.allow label{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+.allow input{appearance:none;flex:none;width:46px;height:27px;border-radius:99px;background:#ffffff40;margin:0;position:relative;cursor:inherit;transition:background .2s}
+.allow input::after{content:"";position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:transform .2s}
+.allow input:checked{background:var(--navy)}.allow input:checked::after{transform:translateX(19px)}
+.allow #trick:checked{background:var(--coral)}
+.box{grid-area:box;position:relative;aspect-ratio:1/.76;width:100%;align-self:start;margin-bottom:26px}
+.box img{position:absolute;display:block;user-select:none;pointer-events:none}
+.box>.whole{inset:0;width:100%;height:100%}#open{visibility:hidden}#open.on{visibility:visible}.box:has(#open.on) #shut{visibility:hidden}
+#ball{width:4.8%;left:0;top:0;transform:translate(-50%,-50%);filter:drop-shadow(.35vw .45vw .3vw #0a1550a0)}
+.box .lab{position:absolute;display:block;font-size:clamp(13px,1.25vw,17px);line-height:1.2;font-weight:600;opacity:.78;transition:opacity .3s}.box .lab.on{opacity:1}.lab i{font-style:normal}
+#press{position:absolute;border:0;border-radius:50%;background:none;padding:0;transform:translate(-50%,-50%);aspect-ratio:1;width:15%;cursor:default}
+#press.live{cursor:pointer}#press.live::after{content:"";position:absolute;inset:-5%;border-radius:50%;border:3px solid var(--yel);animation:ring 1.8s ease-out infinite}
+@keyframes ring{from{transform:scale(.94);opacity:1}to{transform:scale(1.22);opacity:0}}
+.out{grid-area:out;background:#fff;color:#0c1130;border-radius:20px;padding:20px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:center;min-height:128px}
+.out h2{font-size:clamp(22px,2.1vw,28px);line-height:1.15}.out p{margin-top:5px;max-width:62ch;line-height:1.42}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.acts:empty{display:none}
+.acts button{border-radius:99px;min-height:48px;padding:10px 22px;font-weight:650;border:2px solid #0c1130;background:#fff}.acts button:first-child{background:var(--yel);border-color:var(--yel)}
+.acts button.again{background:#fff;border-color:#0c1130}
+.fine{max-width:1340px;margin:22px auto 0;font-size:14px;line-height:1.45}
+/* Message */
+.say{background:var(--navy);color:#fff;overflow:hidden}
+.say .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.say h2{font-size:clamp(38px,5.4vw,72px);line-height:1}.say img{display:block;width:100%;height:auto}
+/* Why now */
+.when{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.6vw,36px);margin-top:clamp(28px,4vw,52px)}
+.when figure>div{border-radius:26px;overflow:hidden;aspect-ratio:1.42;position:relative;background:var(--tint)}.when figure:last-child>div{background:var(--blue)}
+.when img{position:absolute;width:74%;left:14%;bottom:7%}.when figure:first-child img{width:100%;left:4%;bottom:15%}.when figcaption{margin-top:18px;max-width:48ch}.when h3{margin-bottom:6px;font-size:26px}.when small{font-size:16px;color:var(--soft);display:block;margin-bottom:3px}
+/* Lists */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,80px)}
+.rows{margin-top:16px}.rows li{padding:13px 0;border-top:1.5px solid var(--rule)}
+/* Sales */
+.sales{background:var(--yel);color:#0c1130}.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.6vw,52px) clamp(24px,4vw,64px);margin-top:clamp(28px,4vw,52px)}
+.qa h3{background:#fff;border-radius:22px 22px 22px 5px;padding:18px 22px;display:inline-block}.qa p{margin-top:14px;max-width:54ch;font-size:18px}
+/* Measure */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,5vw,64px);position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:34px;height:12px;border-radius:99px;background:var(--blue)}
+.steps li{position:relative;padding:92px 22px 0 0}.steps img{position:absolute;left:0;top:-4px;width:52px}.steps li:last-child img{width:100px;top:-10px;left:-10px}
+.steps p{margin-top:5px;max-width:26ch}
+.test{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(28px,4vw,48px)}
+.test div{border-radius:26px;padding:clamp(24px,3vw,40px);min-height:clamp(190px,19vw,250px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;background:var(--blue);color:#fff}.test div+div{background:var(--tint);color:var(--ink)}
+.test b{text-wrap:balance;font-size:clamp(30px,4vw,52px);line-height:1.02;letter-spacing:-.03em;font-weight:650}
+footer{background:var(--navy);color:#fff}footer p{max-width:86ch;font-size:15px;color:#c9d0ee;margin-top:16px}footer h2 a{text-decoration-thickness:3px;text-underline-offset:8px}
+@media(max-width:900px){.play{display:block}.head p{margin-top:10px}
+.asks{display:flex;gap:8px;overflow-x:auto;margin:18px -18px 0;padding:3px 18px 8px;scrollbar-width:none}.asks button,.asks button:last-child{flex:none;width:auto;max-width:250px;border:1.5px solid #ffffff80;border-radius:18px;padding:10px 16px}.asks button:hover{padding-left:16px}
+.asks button[aria-pressed=true]{background:#fff;color:#0c1130;padding-left:16px;border-color:#fff}
+.box{margin:16px 0 30px}.allow{margin-top:20px}
+.say .in,.two,.qa{grid-template-columns:minmax(0,1fr)}.say img{max-width:520px;margin:auto}}
+@media(max-width:620px){.lab i{display:none}.box .lab[data-l=check]{top:14.5%!important;left:43%!important;width:20%}.box .lab[data-l=answer]{top:58%!important}.box .lab[data-l=answer]::first-letter{text-transform:uppercase}.box{width:calc(100% + 24px);margin-left:-12px}.out{grid-template-columns:minmax(0,1fr);min-height:216px;align-content:start}.when,.test{grid-template-columns:minmax(0,1fr)}
+.steps{grid-template-columns:minmax(0,1fr);gap:26px}.steps::before{left:20px;right:auto;top:20px;bottom:30px;width:12px;height:auto}.steps li{padding:4px 0 0 84px;min-height:64px}.steps img{top:0}.steps li:last-child img{width:74px;left:-10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
-
-<style>
-.top{background:var(--field);color:var(--on)}.top p{margin-top:12px;font-size:19px}.top small{display:block;margin-top:14px;font-size:14px}
-.tool{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:28px 44px;align-items:start}
-.asks{display:grid;gap:8px;margin-top:12px}
-.asks button{min-height:46px;text-align:left;padding:9px 14px;border:2px solid var(--rule);border-radius:23px;background:transparent;color:var(--ink);line-height:1.3;cursor:pointer}
-.asks button:hover{border-color:var(--ink)}.asks button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
-fieldset{border:0;padding:0;margin:22px 0 0}legend{font-weight:800;font-size:19px;padding:0}
-label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}input[type=checkbox]{width:22px;height:22px;accent-color:var(--teal);flex:none}
-.trick{margin-top:10px;border-top:2px solid var(--rule);padding-top:10px;font-weight:600}
-#map{display:block;width:100%;height:auto}#map text{fill:var(--ink);font:600 16px Overpass,"Segoe UI",sans-serif}#map .off{fill:var(--soft);font-weight:400}
-.out{border-top:6px solid var(--ink);padding-top:14px;margin-top:8px;min-height:128px}.out p{margin-top:6px;font-size:18px}
-@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}.map{order:-1}.out{min-height:150px}}
-</style>
-<header class="band top"><div class="in">
-<h1>What can an AI do with your money?</h1>
-<p>Mercury lets AI tools like Claude and ChatGPT work with your account. Pick something to ask and follow the line to see where it stops.</p>
-<small>Unofficial sample by Tonii Cruz for a job application. Not made or approved by Mercury. Built from Mercury's public docs, read December 23, 2026.</small>
-</div></header>
 <main>
-<section class="band"><div class="in tool">
-<div>
-<h3 id="askh">Ask your AI to</h3>
-<div class="asks" id="asks" role="group" aria-labelledby="askh"></div>
-<fieldset><legend>What you've allowed</legend>
-<label><input type="checkbox" checked disabled> Look at the account</label>
-<label><input type="checkbox" id="edit" checked> Change labels and notes</label>
-<label><input type="checkbox" id="pay" checked> Prepare payments and transfers</label>
-<label class="trick"><input type="checkbox" id="trick"> What if a fake invoice fools the AI?</label></fieldset>
-</div>
-<div class="map"><svg id="map" role="img" aria-labelledby="t"></svg>
-<div class="out" aria-live="polite"><h2 id="t"></h2><p id="b"></p></div></div>
+<section class="hero"><div class="play">
+<div class="head"><h1>What can an AI do with your money?</h1><p>Pick a request and watch where it stops.</p></div>
+<div class="asks" id="asks" role="group" aria-label="Ask your AI to"></div>
+<div class="box" id="box"><img class="whole" id="shut" src="img/machine.webp" alt="A white ball machine on a wall. Requests roll in at the top left and reach a wheel. From there, tracks lead to an answer tray, a labels tray, a dark bucket, or a gate with a big yellow button and a box of coins behind it."><img class="whole" id="open" src="img/machine-open.webp" alt="">
+<img id="ball" src="img/ball.webp" alt=""><button id="press" type="button" aria-label="Approve in Mercury"></button></div>
+<div class="out"><div aria-live="polite"><h2 id="t"></h2><p id="b"></p></div><div class="acts" id="acts"></div></div>
+<fieldset class="allow"><legend>What you've allowed</legend>
+<label><input type="checkbox" checked disabled>Look at the account</label>
+<label><input type="checkbox" id="edit" checked>Change labels and notes</label>
+<label><input type="checkbox" id="pay" checked>Prepare payments and transfers</label>
+<label><input type="checkbox" id="trick">A fake invoice fools the AI</label></fieldset>
+</div><p class="fine">Unofficial sample by Tonii Cruz for a job application. Not made or approved by Mercury. Built from Mercury's public docs, read December 23, 2026.</p></section>
+
+<section class="band say"><div class="in"><div><h2>Your AI can prepare the payment. Only you can send it.</h2><p class="lead">That's the message I'd test first. Most launches lead with what a product can do. With money, I think people first want to know what it can't do without them.</p></div><img src="img/gate.webp" alt="A closed gate under a big yellow button with a check mark." loading="lazy"></div></section>
+
+<section class="band"><div class="in"><h2>Why this matters right now</h2><div class="when">
+<figure><div><img src="img/shut.webp" alt="" loading="lazy"></div><figcaption><small>October 13</small><h3>JPMorgan Chase said no</h3>Its CEO said <a href="https://www.cnbc.com/2026/10/13/jpmorgan-ai-agents-account-access.html">outside AI agents won't be allowed</a> to act in customer accounts.</figcaption></figure>
+<figure><div><img src="img/gate-open.webp" alt="" loading="lazy"></div><figcaption><small>October 15</small><h3>Mercury put a person at the gate</h3>It <a href="https://x.com/mercury/status/2110744782515716239">went the other way</a>. Your AI can prepare a payment, and a person approves it.</figcaption></figure></div>
+<div class="two" style="margin-top:clamp(56px,7vw,100px)">
+<div><h3>Who I'd talk to first</h3><ul class="rows"><li>Founders who already use Claude or ChatGPT for work</li><li>They still pay the bills themselves</li><li>They don't have a finance person yet</li></ul></div>
+<div><h3>What I'd be careful with</h3><ul class="rows"><li>"You're in control" is true for sending money. It's less true for data.</li><li>An AI that can look can see vendor bank details, and labels change with no approval.</li><li>I'd say that plainly. It's better to hear it from Mercury than to find out later.</li></ul></div></div>
 </div></section>
 
-<style>
-.dark{background:var(--on);color:#fff}.dark a{color:var(--field)}
-.when{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 44px;margin-top:26px}.when b{display:block;font-size:clamp(26px,3vw,34px);line-height:1.1;font-weight:800;color:var(--field);margin-bottom:6px}
-.big{font-size:clamp(28px,4vw,44px);line-height:1.12;font-weight:800;max-width:20ch;margin:18px 0 14px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px}
-.qa{margin-top:18px}.qa div{border-top:2px solid var(--rule);padding:16px 0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:6px 36px}
-.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.steps li{border-top:8px solid var(--teal);padding:14px 18px 0 0;position:relative}.steps li::before{content:"";position:absolute;top:-16px;left:0;width:24px;height:24px;border-radius:50%;box-sizing:border-box;border:6px solid var(--ink);background:var(--bg)}.steps li:last-child{border-color:var(--amber)}
-ul.plain{margin:12px 0 0;padding-left:20px}ul.plain li{margin:7px 0}
-@media(max-width:760px){.when,.two,.qa div{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr);gap:26px}.steps li{border-top:0;border-left:8px solid var(--teal);padding:0 0 4px 24px}.steps li:last-child{border-color:var(--amber)}.steps li::before{top:0;left:-16px}}
-</style>
-<section class="band dark"><div class="in">
-<h2>Why this matters right now</h2>
-<div class="when">
-<p><b>October 13</b>JPMorgan Chase's CEO said <a href="https://www.cnbc.com/2026/10/13/jpmorgan-ai-agents-account-access.html">outside AI agents won't be allowed</a> to act in customer accounts.</p>
-<p><b>October 15</b>Mercury <a href="https://x.com/mercury/status/2110744782515716239">went the other way</a>. Your AI can prepare a payment, and a person approves it.</p>
-</div>
-</div></section>
+<section class="band sales"><div class="in"><h2>Answers for the sales team</h2><div class="qa">
+<div><h3>What if the AI gets tricked into paying someone?</h3><p>It can prepare a bad request, but it can't send it. A person has to approve it in Mercury. That's where to check the name, bank details and amount.</p></div>
+<div><h3>Do I have to give it my password?</h3><p>No. You sign in with Mercury directly and choose what the AI is allowed to do. You can disconnect it later.</p></div>
+<div><h3>We need two people to sign off on payments.</h3><p>Your company's approval rules still apply. A request from an AI goes through the same rules as any other.</p></div>
+<div><h3>Can I start small?</h3><p>Yes. Start with looking only. Add labels next, then payments when you're comfortable. Each one is a separate choice.</p></div>
+</div></div></section>
 
-<section class="band"><div class="in">
-<h2>The message I'd test first</h2>
-<p class="big">Your AI can prepare the payment. Only you can send it.</p>
-<p>Most launches lead with what a product can do. With money, I think people first want to know what it can't do without them. Once that's clear, saving time is an easy yes.</p>
-<div class="two" style="margin-top:34px">
-<div><h3>Who I'd talk to first</h3><ul class="plain"><li>Founders who already use Claude or ChatGPT for work</li><li>They still pay the bills themselves</li><li>They don't have a finance person yet</li></ul></div>
-<div><h3>What I'd be careful with</h3><ul class="plain"><li>"You're in control" is true for sending money. It's less true for data.</li><li>An AI that can look can see vendor bank details, and labels change with no approval.</li><li>I'd say that plainly. It's better to hear it from Mercury than to find out later.</li></ul></div>
-</div>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="in">
-<h2>Answers for the sales team</h2>
-<div class="qa">
-<div><h3>"What if the AI gets tricked into paying someone?"</h3><p>It can prepare a bad request, but it can't send it. A person has to approve it in Mercury, and that's where to check the name, bank details and amount.</p></div>
-<div><h3>"Do I have to give it my password?"</h3><p>No. You sign in with Mercury directly and choose what the AI is allowed to do. You can disconnect it later.</p></div>
-<div><h3>"We need two people to sign off on payments."</h3><p>Your company's approval rules still apply. A request from an AI goes through the same rules as any other.</p></div>
-<div><h3>"Can I start small?"</h3><p>Yes. Start with looking only. Add labels next, then payments when you're comfortable. Each one is a separate choice.</p></div>
-</div>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="in">
-<h2>How I'd know it worked</h2>
-<ol class="steps">
-<li><h3>Connected</h3><p>An AI tool is linked to the account</p></li>
-<li><h3>Asked</h3><p>The first real question gets an answer</p></li>
-<li><h3>Prepared</h3><p>The first payment request is made</p></li>
-<li><h3>Approved</h3><p>A person says yes, then does it again next month</p></li>
-</ol>
-<div class="two" style="margin-top:40px">
-<div><h3>The first test</h3><p style="margin-top:8px">Half of new visitors see "Only you can send it." The other half see a message about saving time. The winner is the one with more people reaching Approved, not more clicks. If saving time wins, I was wrong about what people care about.</p></div>
-<div><h3>What I don't know yet</h3><ul class="plain"><li>Where people really stop today. I'd ask for that data on day one.</li><li>Whether founders or their bookkeepers would use this more.</li><li>What customers say in their own words. I'd call five before writing anything final.</li></ul></div>
-</div>
+<section class="band"><div class="in"><h2>How I'd know it worked</h2>
+<ol class="steps"><li><img src="img/ball.webp" alt=""><h3>Connected</h3><p>An AI tool is linked to the account</p></li><li><img src="img/ball.webp" alt=""><h3>Asked</h3><p>The first real question gets an answer</p></li><li><img src="img/ball.webp" alt=""><h3>Prepared</h3><p>The first payment request is made</p></li><li><img src="img/button.webp" alt=""><h3>Approved</h3><p>A person says yes, then does it again next month</p></li></ol>
+<h2 style="margin-top:clamp(64px,8vw,112px)">The first test</h2>
+<div class="test"><div><b>Only you can send it.</b><span>Half of new visitors see control</span></div><div><b>Get your time back.</b><span>Half see time saved</span></div></div>
+<div class="two" style="margin-top:36px"><p class="lead" style="margin:0">The winner is the one that gets more people to Approved, not more clicks. If saving time wins, I was wrong about what people care about.</p>
+<div><h3>What I don't know yet</h3><ul class="rows"><li>Where people really stop today. I'd ask for that data on day one.</li><li>Whether founders or their bookkeepers would use this more</li><li>What customers say in their own words. I'd call five before writing anything final.</li></ul></div></div>
 </div></section>
 </main>
-<footer class="band" style="border-top:2px solid var(--rule)"><div class="in"><p style="font-size:15px">Made by <a href="https://www.linkedin.com/in/toniicruz">Tonii Cruz</a> with Claude Code. The requests and amounts are made up. Product facts come from Mercury's <a href="https://docs.mercury.com/docs/connecting-mercury-mcp">connection guide</a>, <a href="https://docs.mercury.com/docs/security-best-practices">security guide</a> and <a href="https://mercury.com/mcp">product page</a>. Mercury is a fintech company, not an FDIC-insured bank.</p></div></footer>
-
+<footer class="band"><div class="in"><h2>Made by <a href="https://www.linkedin.com/in/toniicruz">Tonii Cruz</a></h2><p>Built with Claude Code and Blender. The requests and amounts are made up. Product facts come from Mercury's <a href="https://docs.mercury.com/docs/connecting-mercury-mcp">connection guide</a>, <a href="https://docs.mercury.com/docs/security-best-practices">security guide</a> and <a href="https://mercury.com/mcp">product page</a>. Mercury is a fintech company, not an FDIC-insured bank.</p></div></footer>
 <script src="rules.js"></script>
 <script>
 {
-const $ = (i) => document.getElementById(i), svg = $("map");
-let current = "pay", last = 0;
-const C = { answer: "var(--teal)", now: "var(--teal)", approve: "var(--amber)", stop: "var(--red)" };
-// Two drawings of the same map: wide and phone.
-const WIDE = { w: 800, h: 400, st: { ask:[40,205], check:[210,205], answer:[430,50], now:[430,130], wait:[430,240], you:[580,240], done:[730,240], stop:[430,360] },
-  path: { answer:"M40 205H210L275 140L365 50H430", now:"M40 205H210L285 130H430", approve:"M40 205H210L245 240H730", stop:"M40 205H210L275 270L365 360H430" } };
-const TALL = { w: 360, h: 520, st: { ask:[30,26], check:[30,96], answer:[100,166], now:[100,232], wait:[100,298], you:[100,364], done:[100,430], stop:[100,496] },
-  path: { answer:"M30 26V96V126L70 166H100", now:"M30 26V96V192L70 232H100", approve:"M30 26V96V258L70 298H100V430", stop:"M30 26V96V456L70 496H100" } };
-const LABEL = { ask:["You ask","your AI"], check:["Mercury checks","what you allowed"], answer:["You get an answer"], now:["Changed right away"], wait:["Request","waits"], you:["You approve","in Mercury"], stop:["Stopped"] };
+// Where the ball rolls on the picture. Every point is a share of its width and height.
+const M = /*MAP*/{"button":[0.7486,0.3158],"paths":{"ask":[[0.1111,0.1931],[0.1195,0.1957],[0.1279,0.1983],[0.1363,0.2008],[0.1448,0.2034],[0.1495,0.2049],[0.1543,0.2063],[0.159,0.2078],[0.1638,0.2093],[0.1686,0.2109],[0.1733,0.2124],[0.1781,0.214],[0.1828,0.2156],[0.1875,0.2172],[0.1923,0.2188],[0.197,0.2204],[0.2018,0.2221],[0.2065,0.2237],[0.2112,0.2254],[0.2192,0.2283],[0.2273,0.2312],[0.2353,0.234],[0.2433,0.2369],[0.2513,0.2398],[0.2594,0.2427],[0.2674,0.2455],[0.2754,0.2484],[0.2834,0.2513],[0.2915,0.2542],[0.2995,0.257],[0.3075,0.2599],[0.3155,0.2628],[0.3236,0.2657],[0.3316,0.2685],[0.3396,0.2714],[0.3476,0.2743],[0.3557,0.2771],[0.3637,0.28],[0.3717,0.2829],[0.3797,0.2858],[0.3878,0.2886],[0.3958,0.2915],[0.4004,0.2932],[0.4051,0.295],[0.4097,0.2968],[0.4143,0.2987],[0.4189,0.3007],[0.4235,0.3027],[0.428,0.3048],[0.4326,0.307],[0.4371,0.3092],[0.4416,0.3115],[0.4461,0.3138],[0.4506,0.3163],[0.4551,0.3188],[0.4595,0.3213],[0.4661,0.3251],[0.4695,0.3273],[0.4727,0.3297],[0.4756,0.3323],[0.4783,0.3351],[0.4807,0.3381],[0.4829,0.3413],[0.4848,0.3447],[0.4864,0.3483],[0.4878,0.3521],[0.489,0.3562],[0.4898,0.3604],[0.4905,0.3649],[0.4909,0.3695],[0.491,0.3744],[0.491,0.3861],[0.491,0.3978],[0.491,0.4096]],"answer":[[0.491,0.4096],[0.4865,0.4209],[0.482,0.4323],[0.4807,0.4354],[0.4792,0.4383],[0.4777,0.4411],[0.4761,0.4436],[0.4743,0.446],[0.4724,0.4482],[0.4705,0.4502],[0.4684,0.452],[0.4662,0.4536],[0.4639,0.455],[0.4615,0.4562],[0.459,0.4573],[0.4564,0.4581],[0.4537,0.4588],[0.4462,0.4603],[0.4423,0.4611],[0.4385,0.4618],[0.4347,0.4626],[0.4309,0.4634],[0.4271,0.4641],[0.4233,0.4649],[0.4195,0.4656],[0.4156,0.4664],[0.4118,0.4671],[0.408,0.4679],[0.4042,0.4686],[0.4004,0.4693],[0.3965,0.47],[0.3927,0.4708],[0.3847,0.4723],[0.3766,0.4738],[0.3685,0.4753],[0.3605,0.4768],[0.3524,0.4783],[0.3444,0.4798],[0.3363,0.4813],[0.3283,0.4829],[0.3202,0.4844],[0.3121,0.4859],[0.3041,0.4874],[0.296,0.4889],[0.288,0.4904],[0.2799,0.4919],[0.2718,0.4934],[0.2638,0.4949],[0.2557,0.4965],[0.2477,0.498],[0.2396,0.4995],[0.2315,0.501],[0.2235,0.5025],[0.2202,0.5031],[0.2169,0.5038],[0.2137,0.5045],[0.2104,0.5053],[0.2071,0.5061],[0.2039,0.5069],[0.2007,0.5078],[0.1974,0.5087],[0.1942,0.5096],[0.191,0.5106],[0.1878,0.5116],[0.1846,0.5127],[0.1814,0.5138],[0.1782,0.5149],[0.1739,0.5165],[0.1714,0.5176],[0.1691,0.5188],[0.1669,0.5202],[0.165,0.5218],[0.1633,0.5236],[0.1617,0.5256],[0.1603,0.5277],[0.1591,0.5301],[0.1581,0.5326],[0.1572,0.5353],[0.1566,0.5382],[0.1561,0.5413],[0.1559,0.5446],[0.1558,0.5481],[0.1558,0.5607],[0.1558,0.5733]],"now":[[0.491,0.4096],[0.491,0.4204],[0.491,0.4313],[0.491,0.4421],[0.491,0.453],[0.491,0.4639],[0.491,0.4747],[0.491,0.4856],[0.491,0.4965],[0.491,0.5073],[0.491,0.5182],[0.491,0.529],[0.491,0.5399],[0.491,0.5508],[0.491,0.5616],[0.491,0.5725],[0.491,0.5833],[0.491,0.5942],[0.491,0.6051],[0.4909,0.6103],[0.4904,0.6153],[0.4898,0.6201],[0.4888,0.6245],[0.4876,0.6288],[0.4861,0.6327],[0.4843,0.6364],[0.4823,0.6399],[0.48,0.6431],[0.4774,0.646],[0.4745,0.6487],[0.4714,0.6511],[0.468,0.6533],[0.4643,0.6552],[0.464,0.6553],[0.4602,0.657],[0.4564,0.6587],[0.4525,0.6603],[0.4487,0.6618],[0.4448,0.6633],[0.4409,0.6647],[0.437,0.666],[0.433,0.6672],[0.4291,0.6684],[0.4251,0.6695],[0.4211,0.6705],[0.4171,0.6715],[0.4131,0.6723],[0.4091,0.6732],[0.4009,0.6747],[0.3928,0.6763],[0.3847,0.6779],[0.3766,0.6794],[0.3684,0.681],[0.3603,0.6825],[0.3522,0.6841],[0.3441,0.6857],[0.336,0.6872],[0.3278,0.6888],[0.3197,0.6904],[0.3116,0.6919],[0.3035,0.6935],[0.2953,0.6951],[0.2872,0.6966],[0.2791,0.6982],[0.271,0.6998],[0.2629,0.7013],[0.2547,0.7029],[0.2466,0.7045],[0.2385,0.706],[0.235,0.7067],[0.2315,0.7074],[0.2279,0.7081],[0.2244,0.7088],[0.2209,0.7095],[0.2174,0.7102],[0.2139,0.711],[0.2104,0.7117],[0.2069,0.7125],[0.2034,0.7132],[0.1999,0.714],[0.1964,0.7148],[0.1929,0.7156],[0.1894,0.7164],[0.1859,0.7172],[0.183,0.718],[0.1803,0.7191],[0.1778,0.7204],[0.1755,0.7219],[0.1735,0.7237],[0.1716,0.7257],[0.17,0.7279],[0.1686,0.7304],[0.1674,0.7332],[0.1664,0.7362],[0.1657,0.7394],[0.1651,0.7428],[0.1648,0.7465],[0.1647,0.7505],[0.1647,0.7648],[0.1647,0.7792]],"wait":[[0.491,0.4096],[0.4955,0.4216],[0.5,0.4337],[0.5013,0.437],[0.5027,0.4402],[0.5043,0.4431],[0.5059,0.4459],[0.5077,0.4485],[0.5096,0.4509],[0.5115,0.4532],[0.5136,0.4553],[0.5158,0.4571],[0.5181,0.4588],[0.5205,0.4604],[0.5231,0.4617],[0.5257,0.4629],[0.5284,0.4638],[0.5358,0.4662],[0.5396,0.4674],[0.5434,0.4686],[0.5473,0.4698],[0.5511,0.4711],[0.5549,0.4723],[0.5587,0.4735],[0.5625,0.4748],[0.5663,0.476],[0.5701,0.4773],[0.5739,0.4785],[0.5777,0.4798],[0.5815,0.4811],[0.5853,0.4823],[0.5891,0.4836],[0.5971,0.4863],[0.605,0.489],[0.613,0.4916],[0.6209,0.4943],[0.6288,0.497],[0.6368,0.4997],[0.6447,0.5023],[0.6527,0.505],[0.6606,0.5077],[0.6686,0.5103],[0.6765,0.513],[0.6845,0.5157],[0.6924,0.5184],[0.7004,0.521],[0.7083,0.5237],[0.7163,0.5264]],"done":[[0.7163,0.5264],[0.7249,0.5293],[0.7336,0.5321],[0.7422,0.535],[0.7509,0.5379],[0.7596,0.5408],[0.7682,0.5436],[0.7769,0.5465],[0.7855,0.5494],[0.7888,0.5505],[0.792,0.5516],[0.7953,0.5528],[0.7985,0.5539],[0.8017,0.5552],[0.805,0.5564],[0.8082,0.5577],[0.8114,0.559],[0.8146,0.5603],[0.8178,0.5617],[0.821,0.5631],[0.8242,0.5645],[0.8274,0.5659],[0.8306,0.5674],[0.8308,0.5675],[0.8339,0.5691],[0.8367,0.5709],[0.8393,0.5729],[0.8417,0.5751],[0.8438,0.5775],[0.8458,0.5801],[0.8475,0.5829],[0.8489,0.5859],[0.8502,0.5891],[0.8512,0.5925],[0.852,0.5962],[0.8526,0.6],[0.8529,0.604],[0.853,0.6082],[0.853,0.6191],[0.853,0.6299],[0.853,0.6407],[0.853,0.6515],[0.853,0.6623],[0.853,0.6732],[0.853,0.684],[0.853,0.6948],[0.853,0.7056],[0.853,0.7164],[0.853,0.7273],[0.853,0.7381],[0.853,0.7489],[0.853,0.7597],[0.853,0.7705],[0.853,0.7814],[0.853,0.7922],[0.853,0.803]],"stop":[[0.491,0.4096],[0.491,0.4201],[0.491,0.4306],[0.491,0.4411],[0.491,0.4517],[0.491,0.4622],[0.491,0.4727],[0.491,0.4832],[0.491,0.4937],[0.491,0.5043],[0.491,0.5148],[0.491,0.5253],[0.491,0.5358],[0.491,0.5464],[0.491,0.5569],[0.491,0.5674],[0.491,0.5779],[0.491,0.5885],[0.491,0.599],[0.491,0.6095],[0.491,0.62],[0.491,0.6305],[0.491,0.6411],[0.491,0.6516],[0.491,0.6621],[0.491,0.6726],[0.491,0.6832],[0.491,0.6937],[0.491,0.7042],[0.491,0.7147],[0.491,0.7252],[0.491,0.7358],[0.491,0.7463],[0.491,0.7568],[0.491,0.7673],[0.491,0.7779],[0.491,0.7884],[0.491,0.7989],[0.491,0.8094],[0.491,0.8199],[0.491,0.8305],[0.491,0.841]]}}/*END*/;
+const $ = (i) => document.getElementById(i), ball = $("ball"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const LEGS = { answer: ["ask", "answer"], now: ["ask", "now"], approve: ["ask", "wait"], stop: ["ask", "stop"] };
+const LABELS = [["ask", "You ask", 22, 6], ["check", "Mercury checks<i><br>what you allowed</i>", 46, 20], ["answer", "<i>You get<br>an </i>answer", 23.5, 57], ["now", "Changed<i><br>right away</i>", 24, 78], ["you", "You approve", 75.5, 14.4, 1], ["stop", "Stopped", 49, 95, 1], ["done", "It goes through", 85.4, 98.4, 1]];
+let id = "pay", run = 0;
+$("box").insertAdjacentHTML("beforeend", LABELS.map(([k, t, x, y, c]) => `<span class="lab" data-l="${k}" style="left:${x}%;top:${y}%${c ? ";transform:translateX(-50%);white-space:nowrap" : ""}">${t}</span>`).join(""));
+Object.assign($("press").style, { left: M.button[0] * 100 + "%", top: M.button[1] * 100 + "%" });
+const light = (keys) => document.querySelectorAll(".lab").forEach((l) => l.classList.toggle("on", keys.includes(l.dataset.l)));
+const put = ([x, y]) => { ball.style.left = x * 100 + "%"; ball.style.top = y * 100 + "%"; };
+const say = ({ title, body }) => { $("t").textContent = title; $("b").textContent = body; };
 
-function draw() {
-  const r = REQUESTS.find((x) => x.id === current), allow = { edit: $("edit").checked, pay: $("pay").checked };
-  const res = explain(r, allow, $("trick").checked), G = svg.clientWidth < 520 ? TALL : WIDE, tall = G === TALL, on = ROUTES[res.route];
-  const label = (k) => k === "done" ? (r.end || "Money moves").replace("Vendor is", "Vendor is|").replace("Money ", "Money |").split("|").map((s) => s.trim()) : LABEL[k];
-  svg.setAttribute("viewBox", `0 0 ${G.w} ${G.h}`);
-  const lines = Object.entries(G.path).map(([k, d]) => `<path d="${d}" fill="none" stroke="var(--pale)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>`).join("");
-  const live = `<path id="live" d="${G.path[res.route]}" fill="none" stroke="${C[res.route]}" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>`;
-  const dots = Object.entries(G.st).map(([k, [x, y]]) => {
-    const a = on.includes(k), t = label(k), side = tall || ["answer", "now", "stop"].includes(k);
-    const text = side ? `<text class="${a ? "" : "off"}" x="${x + 24}" y="${y + 6}">${tall ? t.join(" ") : t.join(" ")}</text>`
-      : t.map((s, i) => `<text class="${a ? "" : "off"}" text-anchor="${k === "ask" ? "start" : "middle"}" x="${k === "ask" ? x - 14 : k === "check" ? x - 52 : x}" y="${k === "check" ? y - 46 + i * 20 : y + 36 + i * 20}">${s}</text>`).join("");
-    return `<circle cx="${x}" cy="${y}" r="${a ? 13 : 9}" fill="var(--bg)" stroke="${a ? "var(--ink)" : "var(--soft)"}" stroke-width="${a ? 6 : 4}"/>${text}`;
-  }).join("");
-  svg.innerHTML = lines + live + dots + `<circle id="car" r="7" fill="var(--ink)"/>`;
-  $("t").textContent = res.title; $("b").textContent = res.body;
-  document.querySelectorAll("#asks button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.id === current));
-  ride(++last, res.route === "approve");
+// Rolls the ball along one track. It speeds up as it drops, like a real one.
+function roll(name, mine) {
+  const p = M.paths[name], T = [0]; let v = .22;
+  for (let i = 1; i < p.length; i++) { const dx = p[i][0] - p[i - 1][0], dy = (p[i][1] - p[i - 1][1]) * .76; v = Math.min(1.15, Math.max(.2, v + dy * 3.4 - .004)); T.push(T[i - 1] + Math.hypot(dx, dy) / v * 1000); }
+  return new Promise((ok) => { let t0; if (calm) { put(p.at(-1)); return ok(); }
+    requestAnimationFrame(function step(t) { if (mine !== run) return; t0 ??= t; const e = t - t0; let i = T.findIndex((k) => k > e);
+      if (i < 0) { put(p.at(-1)); return ok(); }
+      const f = i ? (e - T[i - 1]) / (T[i] - T[i - 1]) : 0, a = p[Math.max(0, i - 1)], b = p[i]; put([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]); requestAnimationFrame(step); }); });
 }
-// The dot travels the line and waits at the request station when a person is needed.
-function ride(run, waits) {
-  const p = $("live"), car = $("car"), len = p.getTotalLength(), G = svg.clientWidth < 520 ? TALL : WIDE;
-  let end = len;
-  if (waits) { const [x, y] = G.st.wait; let best = 1e9; for (let i = 0; i <= 200; i++) { const q = p.getPointAtLength(len * i / 200), d = Math.hypot(q.x - x, q.y - y); if (d < best) { best = d; end = len * i / 200; } } }
-  const put = (l) => { const q = p.getPointAtLength(l); car.setAttribute("cx", q.x); car.setAttribute("cy", q.y); };
-  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return put(end);
-  let t0; put(0);
-  requestAnimationFrame(function step(t) { if (run !== last) return; t0 ??= t; const k = Math.min(1, (t - t0) / 900); put(end * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); });
+const wait = (ms) => new Promise((ok) => setTimeout(ok, calm ? 0 : ms));
+const state = () => { const r = REQUESTS.find((x) => x.id === id), tricked = $("trick").checked; return { r, tricked, res: explain(r, { edit: $("edit").checked, pay: $("pay").checked }, tricked) }; };
+
+function settle({ r, res }) {
+  say(res); const w = res.route === "approve";
+  $("press").classList.toggle("live", w); $("press").disabled = !w;
+  $("acts").innerHTML = w ? `<button type="button" data-yes="1">Approve</button><button type="button" data-yes="">Say no</button>` : "";
+  light(["ask", "check", { answer: "answer", now: "now", stop: "stop", approve: "you" }[res.route]]);
+  ball.style.opacity = res.route === "stop" ? 0 : 1;
+}
+async function go(moving = true) {
+  const mine = ++run, s = state(), [a, b] = LEGS[s.res.route];
+  $("open").classList.remove("on"); ball.src = `img/${s.tricked ? "tricked" : "ball"}.webp`; ball.style.opacity = 1; ball.style.transition = "none";
+  document.querySelectorAll("#asks button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.id === id));
+  if (!moving) { put(M.paths[b].at(-1)); return settle(s); }
+  $("acts").innerHTML = ""; $("press").classList.remove("live"); $("press").disabled = true; light(["ask"]);
+  say({ title: "On its way", body: s.r.say });
+  put(M.paths[a][0]); await wait(120); if (mine !== run) return;
+  await roll(a, mine); light(["ask", "check"]); say({ title: "Mercury checks", body: "Did you allow this?" }); await wait(620); if (mine !== run) return;
+  await roll(b, mine); if (s.res.route === "stop") ball.style.transition = "opacity .15s"; settle(s);
+}
+async function decideNow(yes) {
+  if (!$("press").classList.contains("live")) return;
+  const mine = ++run, s = state(); $("press").classList.remove("live"); $("press").disabled = true; $("acts").innerHTML = "";
+  if (yes) { $("open").classList.add("on"); await wait(320); if (mine !== run) return; await roll("done", mine); if (mine !== run) return; light(["ask", "check", "you", "done"]); }
+  else { ball.style.transition = "opacity .3s"; ball.style.opacity = 0; }
+  say(decide(s.r, yes, s.tricked)); $("acts").innerHTML = `<button type="button" class="again" data-again="1">Run it again</button>`; $("acts").firstChild.focus({ preventScroll: true });
 }
 $("asks").innerHTML = REQUESTS.map((r) => `<button type="button" data-id="${r.id}">${r.say}</button>`).join("");
-$("asks").onclick = (e) => { const b = e.target.closest("button"); if (b) { current = b.dataset.id; draw(); } };
-["edit", "pay", "trick"].forEach((i) => $(i).onchange = draw);
-let wide; const sizer = new ResizeObserver(() => { const w = svg.clientWidth >= 520; if (w !== wide) { wide = w; draw(); } }); sizer.observe(svg);
-wide = svg.clientWidth >= 520; draw();
+$("asks").onclick = (e) => { const b = e.target.closest("button"); if (b) { id = b.dataset.id; go(); b.scrollIntoView({ block: "nearest", inline: "center", behavior: calm ? "auto" : "smooth" }); } };
+$("acts").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; b.dataset.again ? go() : decideNow(!!b.dataset.yes); };
+$("press").onclick = () => decideNow(true);
+["edit", "pay", "trick"].forEach((i) => $(i).onchange = () => go());
+go(false); ["tricked"].forEach((n) => { new Image().src = `img/${n}.webp`; });
+{ const on = document.querySelector("#asks [aria-pressed=true]"), box = $("asks"); if (box.scrollWidth > box.clientWidth) box.scrollLeft = on.offsetLeft - 18; }
 }
 </script>
 </body></html>

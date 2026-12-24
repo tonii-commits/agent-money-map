@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { ROUTES, REQUESTS, route, explain } = require("../rules.js");
+const { ROUTES, REQUESTS, route, explain, decide } = require("../rules.js");
 const get = (id) => REQUESTS.find((r) => r.id === id);
 const all = { edit: true, pay: true }, none = { edit: false, pay: false };
 
@@ -25,3 +25,8 @@ test("being tricked never changes the route", () => {
 });
 test("the data warning shows when a tricked AI can look", () => assert.match(explain(get("spend"), all, true).body, /leak/));
 test("an unknown request is an error, not a guess", () => assert.throws(() => route({ kind: "x" }, all)));
+test("saying no moves nothing, and saying yes to a trick warns you", () => {
+  assert.match(decide(get("pay"), false, false).title, /Nothing/);
+  assert.match(decide(get("pay"), true, true).body, /check/);
+  assert.match(decide(get("payee"), true, false).title, /vendor/);
+});

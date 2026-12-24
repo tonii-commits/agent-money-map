@@ -49,4 +49,13 @@ function explain(request, allow, tricked) {
     : "Your AI fills in the request. A person approves it in Mercury, and your company's approval rules still apply." };
 }
 
-if (typeof module !== "undefined") module.exports = { ROUTES, REQUESTS, route, explain };
+// What happens once a person decides in Mercury.
+function decide(request, yes, tricked) {
+  const vendor = request.id === "payee";
+  if (!yes) return { title: "Nothing moves.", body: "You said no in Mercury, so the request ends there." };
+  return { title: vendor ? "The vendor is added." : "The money moves.", body: tricked
+    ? "You approved it, so it goes through, fake invoice and all. That's why the check before you press matters."
+    : "You said yes in Mercury, so it goes through. Your AI did the typing. You made the decision." };
+}
+
+if (typeof module !== "undefined") module.exports = { ROUTES, REQUESTS, route, explain, decide };
